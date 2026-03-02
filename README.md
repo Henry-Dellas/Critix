@@ -64,5 +64,5 @@ Henrique Della Rovere Santos
 GitHub: https://github.com/Henry-Dellas
 Lucas Cardoso Claudino
 GitHub: https://github.com/El-Pixo
-Breno Souza
-GitHub: https://github.com/BrenoSouzaDev
+Breno Santos Souza da Silva
+GitHub: https://github.com/brenosystems
