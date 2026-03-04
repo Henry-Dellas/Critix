@@ -1,21 +1,25 @@
 <?php
 session_start();
-if(isset($_SESSION["usuario"]))
+if(isset($_SESSION["usuarios"]))
 {
     header("location: ../Filmes/index.php");
+    exit;
 }
 if(!empty($_POST["usuario"]) and !empty($_POST["senha"]))
 {
-    $conn = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
-    $sql = "SELECT * FROM usuarios where nome = '".$_POST['usuario']."' and senha = '".$_POST['senha']. "'";
-    $result = $conn->query($sql);
-    $usuario = $result->fetch(PDO::FETCH_ASSOC);
+    require_once __DIR__ . '/../config.php';
+    $conn = getDBConnection();
+
+    $stmt = $conn->prepare("SELECT * FROM usuarios WHERE nome = :nome AND senha = :senha");
+    $stmt->execute([':nome' => $_POST['usuario'], ':senha' => $_POST['senha']]);
+    $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if(!empty($usuario))
     {
-        $_SESSION["usuario"] = $usuario["nome"];
+        $_SESSION["usuarios"] = $usuario["nome"];
         $_SESSION["email"] = $usuario["email"];
         header("location: ../Filmes/index.php");
+        exit;
     }
 }
 ?>

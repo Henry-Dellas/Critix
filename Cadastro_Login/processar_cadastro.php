@@ -14,8 +14,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     }
 
     try {
-        $conn = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
-        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        require_once __DIR__ . '/../config.php';
+        $conn = getDBConnection();
 
         $stmt = $conn->prepare("SELECT * FROM usuarios WHERE nome = :nome OR email = :email");
         $stmt->execute([':nome'=>$nome, ':email'=>$email]);

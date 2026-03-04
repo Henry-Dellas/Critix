@@ -18,8 +18,8 @@ if(!$texto || !$filme_id){
 }
 
 try {
-    $pdo = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    require_once __DIR__ . '/../config.php';
+    $pdo = getDBConnection();
 
     $stmt = $pdo->prepare("INSERT INTO comentarios (filme_id, usuario, texto, nota) VALUES (?, ?, ?, ?)");
     $stmt->execute([$filme_id, $usuario, $texto, $nota]);

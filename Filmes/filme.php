@@ -1,11 +1,12 @@
 <?php
 session_start();
 if(!isset($_SESSION["usuarios"])) {
-    header("location:Login Teste.php");
+    header("location:../Cadastro_Login/Login Teste.php");
     exit;
 }
 
-$conn = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
+require_once __DIR__ . '/../config.php';
+$conn = getDBConnection();
 $apikeyTMDB = "7a4a474069f49e3f759f137ccfa33365";
 $id = $_GET['id'] ?? null;
 
