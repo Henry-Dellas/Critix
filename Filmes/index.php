@@ -1,7 +1,7 @@
 <?php 
 session_start(); 
 if (!isset($_SESSION["usuarios"])) { 
-    header("location:Login Teste.php"); 
+    header("location:../Cadastro_Login/Login Teste.php"); 
     exit;
 } 
 ?>
@@ -98,7 +98,7 @@ header {
     color: white;
 }
 
-#carrossel-container {
+#carrossel-container, .carrossel-container-item {
     position: relative;
     z-index: 1;
     background: #2e2e38;
@@ -291,8 +291,9 @@ async function initCarrossels(tipo = "movie") {
     for (const genero of generos[tipo]) {
         const generoContainer = document.createElement("div");
         generoContainer.classList.add("carrossel-gen");
+        const carrosselId = `carrossel-${tipo}-${genero.id}`;
         generoContainer.innerHTML = `
-            <div id="carrossel-container">
+            <div id="${carrosselId}" class="carrossel-container-item">
                 <h2 style="color:white; margin-bottom:15px;">${tipo === "livro" ? "📚" : "🎬"} ${genero.name}</h2>
                 <div class="swiper mySwiper">
                     <div class="swiper-wrapper" id="swiper-${tipo}-${genero.id}"></div>
@@ -330,7 +331,7 @@ async function initCarrossels(tipo = "movie") {
 
         wrapper.innerHTML = slidesHtml;
 
-        new Swiper(`#carrossel-container .mySwiper`, {
+        new Swiper(`#${carrosselId} .mySwiper`, {
             slidesPerView: 5,
             spaceBetween: 15,
             loop: true,

@@ -37,11 +37,9 @@ function traduzirTexto($texto) {
     return trim($traducaoFinal);
 }
 
-$conn = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
-
 try {
-    $conn = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    require_once __DIR__ . '/../config.php';
+    $conn = getDBConnection();
 } catch (Exception $e) {
     die("Erro na conexão: " . htmlspecialchars($e->getMessage()));
 }
@@ -59,7 +57,7 @@ if (!$livroData || isset($livroData["error"])) {
 
 $info = $livroData["volumeInfo"] ?? [];
 $webReaderLink = $livroData["accessInfo"]["webReaderLink"] 
-                 ?? $info["volumeInfo"]["previewLink"] 
+                 ?? $info["previewLink"] 
                  ?? "";
 
 $titulo = $info["title"] ?? "Título indisponível";
@@ -304,7 +302,7 @@ section p strong { color: var(--coral); }
     <section style="color:white; padding:20px;">
     <h1><?= htmlspecialchars($titulo) ?></h1>
     <p><strong>Autores:</strong> <?= htmlspecialchars($autores) ?></p>
-    <p><strong>Média dos usuários:</strong> <?= $media ? $media : "Sem avaliações ainda" ?></p>
+    <p><strong>Média dos usuários:</strong> <span id="media-usuarios"><?= $media ? $media : "Sem avaliações ainda" ?></span></p>
     <p><strong>Nota Google Books:</strong> <?= $nota ?></p>
     <p><strong>Categorias:</strong> <?= htmlspecialchars($categorias) ?></p>
     <p><?= nl2br(htmlspecialchars($descricaoTraduzida)) ?></p>

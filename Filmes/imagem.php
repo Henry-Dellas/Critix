@@ -1,5 +1,6 @@
 <?php
-$pdo = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
+require_once __DIR__ . '/../config.php';
+$pdo = getDBConnection();
 $id = $_GET['id'] ?? 0;
 
 $stmt = $pdo->prepare("SELECT imagem FROM filmes WHERE id = ?");

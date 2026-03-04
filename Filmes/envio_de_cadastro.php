@@ -7,8 +7,8 @@ if (!isset($_SESSION["usuarios"])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
-        $pdo = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        require_once __DIR__ . '/../config.php';
+        $pdo = getDBConnection();
 
         $stmt = $pdo->query("SELECT MAX(id) AS max_id FROM filmes");
         $row = $stmt->fetch(PDO::FETCH_ASSOC);

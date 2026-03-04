@@ -1,11 +1,12 @@
 <?php
 session_start();
 if(!isset($_SESSION["usuarios"])) {
-    header("location:Login Teste.php");
+    header("location:../Cadastro_Login/Login Teste.php");
     exit;
 }
 
-$conn = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
+require_once __DIR__ . '/../config.php';
+$conn = getDBConnection();
 $apikeyTMDB = "7a4a474069f49e3f759f137ccfa33365";
 $id = $_GET['id'] ?? null;
 
@@ -161,6 +162,32 @@ for(let i=0; i<20; i++){
     span.style.animationDuration = (10 + Math.random()*10) + "s";
     container.appendChild(span);
 }
+
+const form = document.getElementById('avaliacao-form');
+form.addEventListener('submit', function(e){
+    e.preventDefault();
+    let formData = new FormData(this);
+
+    fetch('salvar_comentario.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.success){
+            const comentarios = document.getElementById('comentarios-container');
+            const div = document.createElement('div');
+            div.classList.add('comentario');
+            div.innerHTML = `<strong>${data.usuario} (${data.nota}/10)</strong><p>${data.texto}</p><small>${data.data_hora}</small>`;
+            comentarios.prepend(div);
+            document.getElementById('media-usuarios').innerText = data.media;
+            form.reset();
+        } else {
+            alert("Erro ao enviar comentário.");
+        }
+    })
+    .catch(err => console.error(err));
+});
 </script>
 </body>
 </html>

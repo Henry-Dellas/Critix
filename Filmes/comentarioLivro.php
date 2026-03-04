@@ -13,8 +13,8 @@ $spoiler = isset($_POST['spoiler']) && $_POST['spoiler'] == "1" ? 1 : 0;
 
 if ($texto && $livro_id) {
     try {
-        $pdo = new PDO("pgsql:host=localhost;dbname=bancox", "postgres", "System@2025");
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        require_once __DIR__ . '/../config.php';
+        $pdo = getDBConnection();
         $stmt = $pdo->prepare("INSERT INTO comentariosLivro (livro_id, usuario, texto, nota, spoiler) VALUES (?, ?, ?, ?, ?)");
         $stmt->execute([$livro_id, $usuario, $texto, $nota, $spoiler]);
 
